@@ -1,0 +1,1097 @@
+/* ========================================
+   DESIGN SYSTEM & CSS VARIABLES
+   ======================================== */
+
+:root {
+    /* Lava Color Palette */
+    --color-lava-orange: #ff6b35;
+    --color-lava-red: #ff4444;
+    --color-lava-deep-red: #cc0000;
+    --color-lava-yellow: #ffaa00;
+    
+    /* Background Colors */
+    --color-black: #000000;
+    --color-deep-black: #0a0a0a;
+    --color-dark-gray: #1a1a1a;
+    --color-medium-gray: #2a2a2a;
+    
+    /* Text Colors */
+    --color-white: #ffffff;
+    --color-light-gray: #cccccc;
+    --color-medium-text: #999999;
+    
+    /* Lava Glow Effects */
+    --glow-lava: 0 0 20px rgba(255, 107, 53, 0.3),
+                  0 0 40px rgba(255, 107, 53, 0.2),
+                  0 0 60px rgba(255, 107, 53, 0.1);
+    
+    --glow-lava-intense: 0 0 30px rgba(255, 107, 53, 0.5),
+                          0 0 60px rgba(255, 107, 53, 0.3),
+                          0 0 90px rgba(255, 68, 68, 0.2),
+                          0 0 120px rgba(255, 68, 68, 0.1);
+    
+    --glow-lava-subtle: 0 0 15px rgba(255, 107, 53, 0.2),
+                         0 0 30px rgba(255, 107, 53, 0.1);
+    
+    /* Typography */
+    --font-primary: 'Orbitron', sans-serif;
+    --font-secondary: 'Inter', sans-serif;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-secondary);
+    background-color: var(--color-black);
+    color: var(--color-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-deep-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-lava-orange), var(--color-lava-red));
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--color-lava-red), var(--color-lava-deep-red));
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section-padding {
+    padding: var(--spacing-xl) 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.section-label {
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    letter-spacing: 3px;
+    color: var(--color-lava-orange);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: var(--spacing-sm);
+}
+
+.section-title {
+    font-family: var(--font-primary);
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-white) 0%, var(--color-light-gray) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-sm);
+}
+
+.title-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--color-lava-orange), var(--color-lava-red), transparent);
+    margin: 0 auto;
+    box-shadow: var(--glow-lava-subtle);
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+
+.hero-section {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, var(--color-deep-black) 0%, var(--color-black) 100%);
+}
+
+/* Animated Lava Glow Orbs */
+.lava-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: float 20s ease-in-out infinite;
+}
+
+.lava-glow-orb.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--color-lava-orange), transparent);
+    top: -200px;
+    right: -200px;
+    animation-delay: 0s;
+}
+
+.lava-glow-orb.orb-2 {
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, var(--color-lava-red), transparent);
+    bottom: -300px;
+    left: -300px;
+    animation-delay: 7s;
+}
+
+.lava-glow-orb.orb-3 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--color-lava-yellow), transparent);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 14s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(100px, -100px) scale(1.1);
+    }
+    66% {
+        transform: translate(-100px, 100px) scale(0.9);
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+}
+
+.brand-logo {
+    margin-bottom: 3rem;
+}
+
+.logo-text {
+    font-family: var(--font-primary);
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 15px;
+    background: linear-gradient(135deg, var(--color-white), var(--color-lava-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: var(--glow-lava);
+    animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.logo-underline {
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-lava-orange), transparent);
+    margin: 1rem auto 0;
+    box-shadow: var(--glow-lava-subtle);
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.2);
+    }
+}
+
+/* Hero Watch with Intense Glow */
+.hero-watch-container {
+    margin: 2rem 0;
+    position: relative;
+}
+
+.watch-glow-wrapper {
+    position: relative;
+    display: inline-block;
+    animation: watchFloat 6s ease-in-out infinite;
+}
+
+.hero-watch {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(var(--glow-lava-intense));
+    transition: var(--transition-smooth);
+}
+
+.hero-watch:hover {
+    transform: scale(1.05) rotate(2deg);
+    filter: drop-shadow(0 0 40px rgba(255, 107, 53, 0.6))
+            drop-shadow(0 0 80px rgba(255, 68, 68, 0.4));
+}
+
+@keyframes watchFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.hero-tagline {
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 8px;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--color-white), var(--color-lava-orange), var(--color-lava-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-light-gray);
+    margin-bottom: 2.5rem;
+    letter-spacing: 2px;
+}
+
+/* CTA Button Styles */
+.cta-button {
+    position: relative;
+    display: inline-block;
+    padding: 1rem 3rem;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-white);
+    background: linear-gradient(135deg, var(--color-lava-orange), var(--color-lava-red));
+    border: 2px solid transparent;
+    border-radius: 50px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    z-index: 1;
+}
+
+.cta-button span {
+    position: relative;
+    z-index: 3;
+}
+
+.button-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-lava-red), var(--color-lava-deep-red));
+    opacity: 0;
+    transition: var(--transition-smooth);
+    z-index: 2;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--glow-lava-intense);
+}
+
+.cta-button:hover .button-glow {
+    opacity: 1;
+}
+
+.cta-button.secondary-cta {
+    background: transparent;
+    border: 2px solid var(--color-lava-orange);
+    color: var(--color-lava-orange);
+}
+
+.cta-button.secondary-cta:hover {
+    background: var(--color-lava-orange);
+    color: var(--color-white);
+}
+
+.cta-button.large {
+    padding: 1.25rem 3.5rem;
+    font-size: 1.125rem;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-lava-orange);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+
+.scroll-line {
+    width: 2px;
+    height: 40px;
+    background: linear-gradient(180deg, var(--color-lava-orange), transparent);
+}
+
+@keyframes scrollBounce {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(10px);
+    }
+}
+
+/* ========================================
+   ABOUT SECTION
+   ======================================== */
+
+.about-section {
+    background: linear-gradient(180deg, var(--color-black) 0%, var(--color-deep-black) 100%);
+}
+
+.about-text {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    text-align: center;
+    color: var(--color-light-gray);
+    line-height: 1.8;
+}
+
+.about-text.lead {
+    font-size: 1.25rem;
+    font-weight: 300;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.about-card {
+    background: rgba(26, 26, 26, 0.5);
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    border-radius: 15px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(10px);
+}
+
+.about-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 107, 53, 0.4);
+    box-shadow: var(--glow-lava);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.about-card h3 {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-lava-orange);
+}
+
+.about-card p {
+    color: var(--color-light-gray);
+    line-height: 1.7;
+}
+
+/* ========================================
+   FEATURED WATCHES SECTION
+   ======================================== */
+
+.featured-section {
+    background: radial-gradient(ellipse at top, var(--color-deep-black) 0%, var(--color-black) 100%);
+}
+
+.watches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.watch-card {
+    background: rgba(26, 26, 26, 0.4);
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(10px);
+}
+
+.watch-card:hover {
+    transform: translateY(-15px);
+    border-color: rgba(255, 107, 53, 0.5);
+}
+
+.watch-image-wrapper {
+    position: relative;
+    padding: 3rem 2rem;
+    background: radial-gradient(circle at center, rgba(255, 107, 53, 0.05), transparent);
+    overflow: hidden;
+}
+
+.watch-glow-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    height: 80%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 107, 53, 0.3), transparent 70%);
+    opacity: 0;
+    transition: var(--transition-smooth);
+    pointer-events: none;
+    filter: blur(40px);
+}
+
+.watch-card:hover .watch-glow-effect {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.watch-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: var(--transition-smooth);
+    position: relative;
+    z-index: 2;
+}
+
+.watch-card:hover .watch-image {
+    transform: scale(1.05) rotate(2deg);
+    filter: drop-shadow(0 0 30px rgba(255, 107, 53, 0.5));
+}
+
+.watch-info {
+    padding: 2rem;
+    text-align: center;
+}
+
+.watch-name {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--color-white);
+    margin-bottom: 0.75rem;
+}
+
+.watch-description {
+    color: var(--color-medium-text);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.watch-price {
+    font-family: var(--font-primary);
+    font-size: 1.75rem;
+    color: var(--color-lava-orange);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.watch-cta {
+    width: 100%;
+    padding: 0.875rem 2rem;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: transparent;
+    border: 2px solid var(--color-lava-orange);
+    color: var(--color-lava-orange);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.watch-cta:hover {
+    background: var(--color-lava-orange);
+    color: var(--color-white);
+    box-shadow: var(--glow-lava);
+}
+
+/* ========================================
+   FEATURES SECTION
+   ======================================== */
+
+.features-section {
+    background: linear-gradient(180deg, var(--color-black) 0%, var(--color-deep-black) 50%, var(--color-black) 100%);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.feature-item {
+    text-align: center;
+    padding: 2rem 1rem;
+    transition: var(--transition-smooth);
+}
+
+.feature-item:hover {
+    transform: translateY(-10px);
+}
+
+.feature-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 107, 53, 0.1);
+    border: 2px solid rgba(255, 107, 53, 0.3);
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+}
+
+.feature-item:hover .feature-icon-wrapper {
+    background: rgba(255, 107, 53, 0.2);
+    border-color: var(--color-lava-orange);
+    box-shadow: var(--glow-lava);
+    transform: rotate(360deg);
+}
+
+.feature-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--color-lava-orange);
+}
+
+.feature-item h3 {
+    font-family: var(--font-primary);
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-white);
+}
+
+.feature-item p {
+    color: var(--color-medium-text);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   WHY CHOOSE US SECTION
+   ======================================== */
+
+.why-section {
+    background: radial-gradient(ellipse at bottom, var(--color-deep-black) 0%, var(--color-black) 100%);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.why-card {
+    background: rgba(26, 26, 26, 0.3);
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    border-radius: 15px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.why-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-lava-orange), var(--color-lava-red));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transition-smooth);
+}
+
+.why-card:hover::before {
+    transform: scaleX(1);
+}
+
+.why-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 107, 53, 0.4);
+    box-shadow: var(--glow-lava-subtle);
+}
+
+.why-number {
+    font-family: var(--font-primary);
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--color-lava-orange), var(--color-lava-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+.why-card h3 {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-white);
+}
+
+.why-card p {
+    color: var(--color-light-gray);
+    line-height: 1.7;
+}
+
+/* ========================================
+   TESTIMONIALS SECTION
+   ======================================== */
+
+.testimonials-section {
+    background: linear-gradient(180deg, var(--color-black) 0%, var(--color-deep-black) 100%);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.testimonial-card {
+    background: rgba(26, 26, 26, 0.4);
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    border-radius: 15px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 107, 53, 0.3);
+    box-shadow: var(--glow-lava-subtle);
+}
+
+.quote-icon {
+    font-size: 4rem;
+    font-family: Georgia, serif;
+    color: var(--color-lava-orange);
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.testimonial-text {
+    color: var(--color-light-gray);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-lava-orange), transparent);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--glow-lava-subtle);
+}
+
+.author-name {
+    font-family: var(--font-primary);
+    font-size: 1.125rem;
+    color: var(--color-white);
+    margin-bottom: 0.25rem;
+}
+
+.author-title {
+    color: var(--color-medium-text);
+    font-size: 0.875rem;
+}
+
+/* ========================================
+   CALL TO ACTION SECTION
+   ======================================== */
+
+.cta-section {
+    position: relative;
+    padding: var(--spacing-xl) 0;
+    background: radial-gradient(ellipse at center, var(--color-deep-black) 0%, var(--color-black) 100%);
+    overflow: hidden;
+}
+
+.cta-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.25;
+}
+
+.cta-glow-orb.orb-1 {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, var(--color-lava-orange), transparent);
+    top: 50%;
+    left: -200px;
+    transform: translateY(-50%);
+}
+
+.cta-glow-orb.orb-2 {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, var(--color-lava-red), transparent);
+    top: 50%;
+    right: -200px;
+    transform: translateY(-50%);
+}
+
+.cta-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.cta-title {
+    font-family: var(--font-primary);
+    font-size: 4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--color-white), var(--color-lava-orange), var(--color-lava-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    text-shadow: var(--glow-lava);
+}
+
+.cta-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-light-gray);
+    margin-bottom: 2.5rem;
+    letter-spacing: 1px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+    background: var(--color-deep-black);
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+    border-top: 1px solid rgba(255, 107, 53, 0.1);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-brand {
+    max-width: 350px;
+}
+
+.footer-logo {
+    font-family: var(--font-primary);
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    background: linear-gradient(135deg, var(--color-white), var(--color-lava-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+    color: var(--color-medium-text);
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 107, 53, 0.1);
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    border-radius: 50%;
+    color: var(--color-lava-orange);
+    transition: var(--transition-smooth);
+}
+
+.social-link:hover {
+    background: var(--color-lava-orange);
+    border-color: var(--color-lava-orange);
+    box-shadow: var(--glow-lava-subtle);
+    transform: translateY(-3px);
+}
+
+.social-link svg {
+    width: 20px;
+    height: 20px;
+}
+
+.social-link:hover svg {
+    color: var(--color-white);
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.footer-column h4 {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--color-lava-orange);
+    letter-spacing: 2px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-column ul li a {
+    color: var(--color-light-gray);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.footer-column ul li a:hover {
+    color: var(--color-lava-orange);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 107, 53, 0.1);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-bottom p {
+    color: var(--color-medium-text);
+    font-size: 0.875rem;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.footer-legal a {
+    color: var(--color-medium-text);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: var(--transition-smooth);
+}
+
+.footer-legal a:hover {
+    color: var(--color-lava-orange);
+}
+
+.separator {
+    color: var(--color-medium-text);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1024px) {
+    .section-title {
+        font-size: 2.5rem;
+    }
+    
+    .logo-text {
+        font-size: 3.5rem;
+    }
+    
+    .hero-tagline {
+        font-size: 1.5rem;
+    }
+    
+    .cta-title {
+        font-size: 3rem;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .logo-text {
+        font-size: 2.5rem;
+        letter-spacing: 8px;
+    }
+    
+    .hero-tagline {
+        font-size: 1.125rem;
+        letter-spacing: 3px;
+    }
+    
+    .hero-watch {
+        max-width: 400px;
+    }
+    
+    .cta-title {
+        font-size: 2.25rem;
+    }
+    
+    .watches-grid,
+    .features-grid,
+    .why-grid,
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-links {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-button {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .section-padding {
+        padding: 3rem 0;
+    }
+    
+    .logo-text {
+        font-size: 2rem;
+        letter-spacing: 5px;
+    }
+    
+    .hero-tagline {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+    
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    .cta-title {
+        font-size: 1.75rem;
+    }
+    
+    .hero-watch {
+        max-width: 300px;
+    }
+}
